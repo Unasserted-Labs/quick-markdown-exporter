@@ -1,0 +1,13 @@
+dist/
+node_modules/
+*.zip
+*.crx
+*.pem
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.vscode/
+coverage/
+__pycache__/

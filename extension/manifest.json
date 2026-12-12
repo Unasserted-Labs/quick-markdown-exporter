@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Quick Markdown Exporter",
+  "short_name": "MD Exporter",
+  "version": "1.1.0",
+  "description": "Export saved AI conversations to Markdown in one click. Local-first, no accounts or servers.",
+  "minimum_chrome_version": "102",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Export this AI conversation as Markdown",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "commands": {
+    "export-markdown": {
+      "suggested_key": {
+        "default": "Alt+Shift+M"
+      },
+      "description": "Export the active AI conversation as Markdown"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Fixture: Physics & Markdown - ChatGPT",
+  "current_node": "last",
+  "mapping": {
+    "root": { "parent": null, "children": ["question"], "message": null },
+    "question": { "parent": "root", "children": ["answer"], "message": { "author": { "role": "user" }, "content": { "parts": ["First question"] } } },
+    "answer": { "parent": "question", "children": ["old", "follow"], "message": { "author": { "role": "assistant" }, "content": { "parts": ["First answer\n\n```js\nconst x = 1;\n```\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n\n[Link](https://example.com)"] } } },
+    "old": { "parent": "answer", "children": [], "message": { "author": { "role": "assistant" }, "create_time": 10, "content": { "parts": ["Inactive fork"] } } },
+    "follow": { "parent": "answer", "children": ["hidden"], "message": { "author": { "role": "user" }, "content": { "parts": ["Follow-up", { "content_type": "image_asset_pointer", "name": "diagram.png" }] }, "metadata": { "attachments": [{ "name": "notes.txt" }, { "filename": "notes.txt" }, { "name": "diagram.png" }] } } },
+    "hidden": { "parent": "follow", "children": ["analysis"], "message": { "author": { "role": "user" }, "metadata": { "is_visually_hidden_from_conversation": true }, "content": { "parts": ["HIDDEN-MARKER"] } } },
+    "analysis": { "parent": "hidden", "children": ["tool"], "message": { "author": { "role": "assistant" }, "channel": "analysis", "content": { "parts": ["ANALYSIS-MARKER"] } } },
+    "tool": { "parent": "analysis", "children": ["call"], "message": { "author": { "role": "tool" }, "content": { "parts": ["TOOL-MARKER"] } } },
+    "call": { "parent": "tool", "children": ["recap"], "message": { "author": { "role": "assistant" }, "recipient": "tool.example", "content": { "parts": ["CALL-MARKER"] } } },
+    "recap": { "parent": "call", "children": ["last"], "message": { "author": { "role": "assistant" }, "content": { "content_type": "reasoning_recap", "parts": ["RECAP-MARKER"] } } },
+    "last": { "parent": "recap", "children": [], "message": { "author": { "role": "assistant" }, "create_time": 20, "content": { "parts": ["Second answer", { "parts": [{ "text": "Nested text" }, { "content_type": "audio" }, { "content_type": "video" }, { "content_type": "file", "name": "data.csv" }] }] } } }
+  }
+}
